@@ -778,3 +778,824 @@ td button {
 .lc-auth-bottom {
   text-align: center;
 }
+
+/* ==========================================
+   LAUNCHCONTROL — HOME PREMIUM
+   ========================================== */
+
+.lc-home {
+  --home-orange: #ff791f;
+  --home-dark: #0a0d13;
+  --home-surface: #171c25;
+  --home-muted: #a5afbd;
+
+  background: var(--home-dark);
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.lc-home * {
+  box-sizing: border-box;
+}
+
+.lc-home a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lc-home button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.home-header {
+  position: relative;
+  z-index: 10;
+  background: #0b0e14;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.home-nav {
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.home-logo span {
+  color: var(--home-orange);
+}
+
+.home-nav-links,
+.home-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.home-nav-links a {
+  font-size: 13px;
+  color: #c4cbd5;
+  transition: color .2s;
+}
+
+.home-nav-links a:hover {
+  color: var(--home-orange);
+}
+
+.home-nav-actions {
+  gap: 10px;
+}
+
+/* BOTÕES */
+
+.home-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 750;
+  transition: transform .2s, background .2s;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+}
+
+.home-btn-primary {
+  background: linear-gradient(110deg,#ff994b,#f97316);
+  color: #19110b;
+}
+
+.home-btn-primary:hover {
+  background: linear-gradient(110deg,#ffad67,#ff842c);
+}
+
+.home-btn-ghost {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255,255,255,.2);
+}
+
+.home-btn-outline {
+  color: #fff;
+  background: rgba(255,255,255,.04);
+  border-color: rgba(255,255,255,.23);
+}
+
+.home-btn-outline:hover,
+.home-btn-ghost:hover {
+  background: rgba(255,255,255,.12);
+}
+
+/* HERO */
+
+.home-hero {
+  position: relative;
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8,11,17,.98) 0%,
+      rgba(8,11,17,.92) 38%,
+      rgba(8,11,17,.52) 75%,
+      rgba(8,11,17,.4) 100%
+    ),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85")
+    center / cover no-repeat;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(
+    transparent,
+    var(--home-dark)
+  );
+  pointer-events: none;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 65px;
+  padding-bottom: 95px;
+}
+
+.home-hero-copy {
+  max-width: 770px;
+}
+
+.home-eyebrow,
+.home-kicker {
+  display: inline-block;
+  color: #ff9b5a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-hero h1 {
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.07;
+  letter-spacing: -3px;
+  font-weight: 850;
+  margin: 24px 0;
+}
+
+.home-hero h1 span {
+  display: block;
+  color: var(--home-orange);
+}
+
+.home-hero-copy > p {
+  max-width: 550px;
+  color: #c6ced9;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.home-hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.home-hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: #b5bdc9;
+  font-size: 12px;
+}
+
+.home-status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--home-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--home-orange);
+}
+
+/* SEÇÕES */
+
+.home-section {
+  padding: 95px 0;
+}
+
+.home-section-alt {
+  background: #111720;
+  border-top: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.home-section-heading {
+  max-width: 740px;
+  margin-bottom: 42px;
+}
+
+.home-section-heading h2,
+.home-cta h2 {
+  font-size: clamp(30px,4vw,48px);
+  line-height: 1.16;
+  letter-spacing: -1.6px;
+  margin: 15px 0 20px;
+}
+
+.home-section-heading p,
+.home-cta p {
+  color: var(--home-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* FUNCIONALIDADES */
+
+.home-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.home-feature {
+  background: linear-gradient(145deg,#1a202b,#11151d);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  padding: 30px;
+  transition: transform .2s, border-color .2s;
+}
+
+.home-feature:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,121,31,.45);
+}
+
+.home-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  margin-bottom: 23px;
+  font-size: 27px;
+  color: var(--home-orange);
+  background: rgba(255,121,31,.1);
+  border: 1px solid rgba(255,121,31,.25);
+}
+
+.home-feature h3,
+.home-role-card h3,
+.home-step h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.home-feature p,
+.home-role-card p,
+.home-step p {
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* PERFIS */
+
+.home-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.home-role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg,#1d2531,#141922);
+}
+
+.home-role-number {
+  color: var(--home-orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 28px;
+}
+
+.home-role-card h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.home-role-card p {
+  margin-bottom: 27px;
+}
+
+.home-role-card .home-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* COMO FUNCIONA */
+
+.home-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 28px;
+}
+
+.home-step {
+  border-top: 1px solid rgba(255,255,255,.25);
+  padding-top: 22px;
+}
+
+.home-step > span {
+  display: inline-block;
+  color: var(--home-orange);
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+/* CHAMADA FINAL */
+
+.home-cta {
+  padding: 65px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,121,31,.3);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255,121,31,.19),
+      transparent 48%
+    ),
+    linear-gradient(135deg,#24202a,#11151d);
+}
+
+.home-cta h2 {
+  max-width: 760px;
+}
+
+.home-cta p {
+  max-width: 610px;
+  margin-bottom: 28px;
+}
+
+/* RODAPÉ */
+
+.home-footer {
+  padding: 45px 0;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.home-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.home-footer p {
+  font-size: 12px;
+  color: #9aa4b3;
+  line-height: 1.7;
+}
+
+/* ACESSIBILIDADE */
+
+.lc-home a:focus-visible,
+.lc-home button:focus-visible {
+  outline: 3px solid #ffb27e;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-home .home-btn,
+  .lc-home .home-feature {
+    transition: none;
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+  .home-nav-links {
+    display: none;
+  }
+
+  .home-feature-grid,
+  .home-role-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .home-hero {
+    background-position: 60% center;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .home-container {
+    width: calc(100% - 36px);
+  }
+
+  .home-nav {
+    min-height: 70px;
+    gap: 10px;
+  }
+
+  .home-logo {
+    font-size: 17px;
+  }
+
+  .home-nav-actions {
+    gap: 7px;
+  }
+
+  .home-nav-actions .home-btn-ghost {
+  display: inline-flex;
+}
+
+  .home-nav-actions .home-btn {
+    padding: 10px 13px;
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .home-hero {
+    min-height: 660px;
+    background-position: 60% center;
+  }
+
+  .home-hero h1 {
+    font-size: 45px;
+    letter-spacing: -2px;
+  }
+
+  .home-hero-copy > p {
+    font-size: 15px;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+  }
+
+  .home-hero-actions .home-btn {
+    width: 100%;
+  }
+
+  .home-section {
+    padding: 65px 0;
+  }
+
+  .home-feature-grid,
+  .home-role-grid,
+  .home-step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-feature {
+    padding: 25px;
+  }
+
+  .home-cta {
+    padding: 36px 25px;
+  }
+}
+
+/* ==========================================
+   SOBRE NÓS, EQUIPE E MAPA DO SITE
+   Estilos isolados para não afetar as telas internas.
+   ========================================== */
+.lc-home { scroll-behavior: smooth; }
+.lc-home .home-about { background: radial-gradient(circle at 95% 15%,rgba(249,115,22,.11),transparent 36%),#0d1119; }
+.lc-home .home-about-layout { display:grid; grid-template-columns: 1.05fr .95fr; gap:clamp(28px,6vw,90px); align-items:start; margin-bottom:64px; }
+.lc-home .home-about-intro h2 { font-size:clamp(33px,4.2vw,55px); letter-spacing:-2px; line-height:1.13; margin:17px 0 24px; }
+.lc-home .home-about-intro h2 span { color:var(--home-orange); }
+.lc-home .home-about-lead { font-size:18px; line-height:1.8; color:#d2d9e3; max-width:540px; }
+.lc-home .home-about-story { border-left:2px solid rgba(255,121,31,.7); padding-left:28px; }
+.lc-home .home-about-story p { font-size:15px; line-height:1.9; color:#b6c0ce; margin:0 0 17px; }
+.lc-home .home-about-story strong { color:#fff; }
+.lc-home .home-team { padding-top:32px; border-top:1px solid rgba(255,255,255,.12); }
+.lc-home .home-team-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:25px; }
+.lc-home .home-team-heading h3 { font-size:clamp(28px,3.5vw,40px); letter-spacing:-1.2px; margin:12px 0 0; }
+.lc-home .home-team-heading p { max-width:390px; font-size:14px; line-height:1.75; color:var(--home-muted); margin:0; }
+.lc-home .home-team-photo { position:relative; margin:0; border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.17); background:#202631; }
+.lc-home .home-team-photo img { display:block; width:100%; height:auto; object-fit:contain; }
+.lc-home .home-team-photo figcaption { padding:14px 22px; font-size:12px; color:#cbd5e1; background:#141922; letter-spacing:.5px; }
+.lc-home .home-team-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px; }
+.lc-home .home-team-member { display:flex; align-items:center; min-height:76px; padding:18px; background:linear-gradient(145deg,#1a202a,#121720); border:1px solid rgba(255,255,255,.11); border-radius:12px; font-size:13px; font-weight:650; line-height:1.45; color:#f2f5fa; }
+.lc-home .home-team-member::before { content:""; flex:0 0 5px; height:25px; margin-right:13px; background:var(--home-orange); border-radius:4px; }
+.lc-home .home-footer-top { display:grid; grid-template-columns: 1fr 1.8fr; gap:50px; padding-bottom:40px; }
+.lc-home .home-footer-brand p { max-width:280px; line-height:1.8; color:var(--home-muted); font-size:13px; }
+.lc-home .home-sitemap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.lc-home .home-sitemap-column { display:flex; flex-direction:column; align-items:flex-start; gap:13px; }
+.lc-home .home-sitemap-column h3 { font-size:14px; color:#fff; margin:0 0 8px; }
+.lc-home .home-sitemap-column a,.lc-home .home-sitemap-column button { background:none; border:0; padding:0; width:auto; min-height:0; text-align:left; font-size:13px; line-height:1.4; font-weight:400; color:#aeb8c7; }
+.lc-home .home-sitemap-column a:hover,.lc-home .home-sitemap-column button:hover { color:var(--home-orange); }
+.lc-home .home-footer-bottom { border-top:1px solid rgba(255,255,255,.12); padding-top:25px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:#9aa4b3; }
+.lc-home .home-footer-bottom a { color:#dce2eb; }
+.lc-home .home-footer-bottom a:hover { color:var(--home-orange); }
+@media(max-width:900px) { .lc-home .home-about-layout {grid-template-columns:1fr;gap:20px;} .lc-home .home-team-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .lc-home .home-footer-top {grid-template-columns:1fr;} }
+@media(max-width:600px) { .lc-home .home-team-heading {align-items:start;flex-direction:column;} .lc-home .home-team-grid {grid-template-columns:1fr;} .lc-home .home-team-member {min-height:58px;} .lc-home .home-sitemap {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px;} .lc-home .home-about-story {padding-left:18px;} .lc-home .home-nav {gap:7px;} .lc-home .home-logo {font-size:clamp(12px,3.6vw,16px);} .lc-home .home-nav-actions {gap:5px;} .lc-home .home-nav-actions .home-btn {display:inline-flex;padding:9px 8px;font-size:clamp(10px,2.7vw,12px);min-height:38px;white-space:nowrap;} }
+
+
+/* HOME — CABEÇALHO FIXO */
+
+.lc-home .home-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(10, 13, 19, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lc-home {
+    overflow: clip;
+}
+
+.lc-home section[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* HOME — NAVEGAÇÃO MOBILE */
+
+.lc-home .home-mobile-menu-btn {
+    display: none;
+    border: 1px solid rgba(255,255,255,.2);
+    background: #1b222d;
+    color: #fff;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 20px;
+}
+
+.lc-home .home-mobile-menu[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 950px) {
+    .lc-home .home-mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lc-home .home-mobile-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 14px 22px 22px;
+        background: #111720;
+        border-top: 1px solid rgba(255,255,255,.1);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .lc-home .home-mobile-menu a,
+    .lc-home .home-mobile-menu button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px 14px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: #f8fafc;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+    .lc-home .home-mobile-menu a:hover,
+    .lc-home .home-mobile-menu button:hover {
+        background: rgba(255,121,31,.15);
+        color: #ff994b;
+    }
+
+    .lc-home .home-nav {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==========================================
+   LAUNCHCONTROL - CORREÇÃO RESPONSIVA
+   FOTO, EQUIPE, RODAPÉ E NAVEGAÇÃO
+   ========================================== */
+
+/* Impede que o conteúdo ultrapasse a tela */
+.lc-home {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.lc-home .home-container {
+    width: min(1180px, calc(100% - 40px));
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+/* Fotografia original sem cortes */
+.lc-home .home-team-photo-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 20px;
+    background: #171c25;
+}
+
+.lc-home .home-team-photo-wrap img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Nomes da equipe */
+.lc-home .home-team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lc-home .home-team-member {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Mapa do Site */
+.lc-home .home-sitemap {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 35px;
+    align-items: start;
+    padding: 25px 0 45px;
+}
+
+.lc-home .home-sitemap > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.lc-home .home-sitemap h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #fff;
+}
+
+.lc-home .home-sitemap a,
+.lc-home .home-sitemap button {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #b5bfcd;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lc-home .home-sitemap a:hover,
+.lc-home .home-sitemap button:hover {
+    color: #ff791f;
+}
+
+.lc-home .home-sitemap .home-logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.lc-home .home-sitemap .home-logo span {
+    color: #ff791f;
+}
+
+.lc-home .home-sitemap p {
+    margin: 0;
+    color: #9ca8b9;
+    line-height: 1.7;
+}
+
+.lc-home .home-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Tablets */
+@media (max-width: 950px) {
+    .lc-home .home-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lc-home .home-sitemap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .lc-home .home-container {
+        width: calc(100% - 28px);
+    }
+
+    .lc-home .home-team-photo-wrap {
+        margin: 20px auto;
+        border-radius: 12px;
+    }
+
+    .lc-home .home-team-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .lc-home .home-team-member {
+        padding: 15px;
+        min-height: 56px;
+    }
+
+    .lc-home .home-sitemap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+        row-gap: 32px;
+        padding: 20px 0 35px;
+    }
+
+    .lc-home .home-sitemap > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .lc-home .home-sitemap h3 {
+        font-size: 14px;
+    }
+
+    .lc-home .home-sitemap a,
+    .lc-home .home-sitemap button {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .lc-home .home-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

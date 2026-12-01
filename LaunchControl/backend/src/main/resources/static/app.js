@@ -1,5 +1,3 @@
-
-
 /**
 
   A aplicação utiliza JavaScript para renderizar as telas e consumir a API
@@ -318,6 +316,42 @@ function loginScreen(register = false) {
   const password = document.querySelector("#auth-password");
   const showPassword = document.querySelector("#show-password");
 
+  
+if (register) {
+  const requisitos = document.createElement("div");
+  requisitos.className = "password-requirements";
+
+  password.closest(".field").appendChild(requisitos);
+
+  function validarSenha() {
+    const senha = password.value;
+
+    const regras = [
+      ["Mínimo de 8 caracteres", senha.length >= 8],
+      ["Uma letra maiúscula", /[A-Z]/.test(senha)],
+      ["Uma letra minúscula", /[a-z]/.test(senha)],
+      ["Um número", /[0-9]/.test(senha)],
+      ["Um caractere especial", /[^a-zA-Z0-9\s]/.test(senha)]
+    ];
+
+    requisitos.innerHTML = regras.map(([texto, valido]) => `
+      <div style="color: ${valido ? "#16a34a" : "#dc2626"}; margin-top: 5px;">
+        ${valido ? "✓" : "✗"} ${texto}
+      </div>
+    `).join("");
+
+    password.setCustomValidity(
+      regras.every(([, valido]) => valido)
+        ? ""
+        : "A senha ainda não atende a todos os requisitos."
+    );
+  }
+
+  password.addEventListener("input", validarSenha);
+  validarSenha();
+}
+
+
   showPassword.onclick = () => {
     const visible = password.type === "password";
 
@@ -382,7 +416,7 @@ function loginScreen(register = false) {
 
       document.querySelector("#authmsg").innerHTML = `
         <div class="notice error">
-          ${esc(error.message)}
+          ${esc(!register && error.message === "Erro HTTP 401" ? "E-mail ou senha incorretos" : error.message)}
         </div>
       `;
 
@@ -2287,10 +2321,174 @@ function review(id) {
     );
   };
 }
+/* ==========================================
+   REDEFINIÇÃO DE SENHA
+   ========================================== */
 
+function redefinirSenhaScreen(token) {
+  app.innerHTML = `
+    <main class="login lc-auth-page">
+      <section class="auth lc-auth-card">
+
+        <div class="lc-brand">
+          <div class="logo">
+            LAUNCH<span>CONTROL</span>
+          </div>
+          <span class="lc-brand-caption">
+            RECUPERAÇÃO DE ACESSO
+          </span>
+        </div>
+
+        <div class="lc-auth-heading">
+          <span class="lc-eyebrow">SEGURANÇA DA CONTA</span>
+          <h1>Criar nova senha</h1>
+          <p>Informe sua nova senha para recuperar o acesso.</p>
+        </div>
+
+        <div id="reset-message" role="status" aria-live="polite"></div>
+
+        <form id="reset-form" class="lc-auth-form">
+          <label class="field">
+            Nova senha
+            <input
+              type="password"
+              name="novaSenha"
+              minlength="8"
+              required
+              autocomplete="new-password"
+              placeholder="Mínimo de 8 caracteres"
+            >
+          </label>
+<div id="reset-requisitos" style="font-size:12px; line-height:1.8; margin-bottom:12px;">
+  <div id="req-tamanho">✗ Mínimo de 8 caracteres</div>
+  <div id="req-maiuscula">✗ Uma letra maiúscula</div>
+  <div id="req-minuscula">✗ Uma letra minúscula</div>
+  <div id="req-numero">✗ Um número</div>
+  <div id="req-especial">✗ Um caractere especial</div>
+</div>
+
+          <label class="field">
+            Confirmar nova senha
+            <input
+              type="password"
+              name="confirmarSenha"
+              minlength="8"
+              required
+              autocomplete="new-password"
+              placeholder="Digite novamente sua senha"
+            >
+          </label>
+
+          <button type="submit" class="btn lc-submit">
+            Redefinir senha
+          </button>
+        </form>
+
+        <div class="lc-auth-footer">
+          <button type="button" class="link" id="back-login">
+            Voltar para o login
+          </button>
+        </div>
+
+      </section>
+    </main>
+  `;
+
+  const novaSenha = document.querySelector(
+    '#reset-form input[name="novaSenha"]'
+  );
+
+  const regrasSenha = [
+    ["req-tamanho", senha => senha.length >= 8],
+    ["req-maiuscula", senha => /[A-Z]/.test(senha)],
+    ["req-minuscula", senha => /[a-z]/.test(senha)],
+    ["req-numero", senha => /[0-9]/.test(senha)],
+    ["req-especial", senha => /[^a-zA-Z0-9\s]/.test(senha)]
+  ];
+
+  function atualizarRequisitos() {
+    const senha = novaSenha.value;
+
+    regrasSenha.forEach(([id, validar]) => {
+      const elemento = document.getElementById(id);
+      const valido = validar(senha);
+
+      elemento.style.color = valido ? "#22c55e" : "#ef4444";
+      elemento.textContent =
+        (valido ? "✓ " : "✗ ") +
+        elemento.textContent.replace(/^[✓✗]\s*/, "");
+    });
+
+    novaSenha.setCustomValidity(
+      regrasSenha.every(([, validar]) => validar(senha))
+        ? ""
+        : "A senha ainda não atende a todos os requisitos."
+    );
+  }
+
+  novaSenha.addEventListener("input", atualizarRequisitos);
+  atualizarRequisitos();
+
+  document.querySelector("#back-login").onclick = () => {
+    window.history.replaceState({}, "", window.location.pathname);
+    loginScreen();
+  };
+
+  document.querySelector("#reset-form").onsubmit = async event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const button = form.querySelector('button[type="submit"]');
+    const values = Object.fromEntries(new FormData(form));
+    const message = document.querySelector("#reset-message");
+
+    if (values.novaSenha !== values.confirmarSenha) {
+      message.innerHTML = `
+        <div class="notice error">
+          As senhas informadas não coincidem.
+        </div>
+      `;
+      return;
+    }
+
+    button.disabled = true;
+
+    try {
+      await api("/public/redefinir-senha", "POST", {
+        token,
+        novaSenha: values.novaSenha
+      });
+
+      window.history.replaceState({}, "", window.location.pathname);
+
+      loginScreen();
+
+      document.querySelector("#authmsg").innerHTML = `
+        <div class="notice ok">
+          Senha redefinida com sucesso! Faça seu login.
+        </div>
+      `;
+
+    } catch (error) {
+      message.innerHTML = `
+        <div class="notice error">
+          ${esc(error.message)}
+        </div>
+      `;
+      button.disabled = false;
+    }
+  };
+}
 /* ==========================================
    INICIALIZAÇÃO
    ========================================== */
 
-// Inicializa a aplicação na tela de autenticação.
-loginScreen();
+
+const parametros = new URLSearchParams(window.location.search);
+const tokenRecuperacao = parametros.get("recuperarToken");
+
+if (tokenRecuperacao) {
+  redefinirSenhaScreen(tokenRecuperacao);
+} else {
+  homeScreen();
+}
